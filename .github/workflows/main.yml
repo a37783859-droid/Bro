@@ -60,7 +60,7 @@ jobs:
       - name: Install Tailscale
         run: |
           $tsUrl = "https://pkgs.tailscale.com/stable/tailscale-setup-1.82.0-amd64.msi"
-          $installerPath = Join-Path $env:TEMP "tailscale.msi"
+          $installerPath = "C:\Users\RUNNER~1\AppData\Local\Temp\tailscale.msi"
           
           Invoke-WebRequest -Uri $tsUrl -OutFile $installerPath
           Start-Process msiexec.exe -ArgumentList "/i", "`"$installerPath`"", "/quiet", "/norestart" -Wait
@@ -68,7 +68,7 @@ jobs:
 
       - name: Establish Tailscale Connection
         run: |
-          $tailscaleExe = Join-Path $env:ProgramFiles "Tailscale\tailscale.exe"
+          $tailscaleExe = "C:\Program Files\Tailscale\tailscale.exe"
           
           # Bring up Tailscale with the provided auth key and set a unique hostname
           & "$tailscaleExe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --hostname=gh-runner-$env:GITHUB_RUN_ID
